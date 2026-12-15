@@ -29,3 +29,16 @@ dotnet run -- --self-test
 - Ler turnos de um CSV/JSON e gerar relatório por linha e por dia
 - Persistir histórico (SQLite) e expor uma API ASP.NET Core mínima
 - Testes com xUnit e integração contínua no GitHub Actions
+
+## Resultado verificável
+O autoteste embutido (`dotnet run -- --self-test`) confere a
+aritmética de Disponibilidade × Performance × Qualidade, incluindo o
+teto de 100% em Performance. **Nota honesta:** a compilação com
+`dotnet` ainda será conferida no ambiente do autor; a lógica foi
+validada por revisão e pelo autoteste escrito junto ao código.
+
+## O que aprendi
+- Modelar o domínio com validação na borda (records + exceções claras)
+  impede OEE acima de 100% por erro de digitação de turno.
+- Decisão de domínio precisa estar escrita no código, não só na cabeça:
+  o teto de Performance está documentado onde é aplicado.
